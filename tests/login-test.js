@@ -33,12 +33,8 @@ describe("Login", function () {
     });
 
     after(async function () {
-        this.timeout(0);
         if (!driver) return;
 
-        console.log("Test selesai. Tekan Enter di terminal untuk menutup browser.");
-        await new Promise(resolve => process.stdin.once("data", resolve));
-        process.stdin.pause();
         await driver.quit().catch(() => {});
         driver = null;
     });
